@@ -560,7 +560,25 @@ export default function App({ signInOutcome, signInPending }: Props) {
               <a href={QUEST} target="_blank" rel="noreferrer">
                 #23943: Try it on before you buy
               </a>
-              . Built by GekkeTovie. MIT licence.
+              . MIT licence.
+            </p>
+            <p className="footer-credits" data-testid="credits" style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', margin: '6px 0 0', fontSize: '0.84rem' }}>
+              <a
+                href="https://github.com/GekkeTovie"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'inline-block', padding: '6px 0', color: 'var(--mustard)', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+              >
+                GekkeTovie
+              </a>
+              <a
+                href="https://tovie.it.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'inline-block', padding: '6px 0', color: 'var(--mustard)', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+              >
+                tovie.it.com
+              </a>
             </p>
           </div>
           <div className="footer-right">
