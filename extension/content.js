@@ -1,9 +1,9 @@
-/* Mira's Fitting Room — content script.
-   Adds a small "Try it on with Mira" button under large product photos. */
+/* Button Up — content script.
+   Adds a small "Try it on with Button Up" button under large product photos. */
 
 (() => {
-  const HOST_CLASS = 'mira-tryon-host';
-  const MARK = 'data-mira-button';
+  const HOST_CLASS = 'button-up-tryon-host';
+  const MARK = 'data-buttonup-button';
   let scanTimer = null;
 
   function isBigPhoto(img) {
@@ -19,8 +19,8 @@
     host.setAttribute(MARK, '1');
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'mira-tryon-btn';
-    button.innerHTML = '<span class="mira-tryon-dot" aria-hidden="true"></span>Try it on with Mira';
+    button.className = 'button-up-tryon-btn';
+    button.innerHTML = '<span class="button-up-tryon-dot" aria-hidden="true"></span>Try it on with Button Up';
     button.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -29,11 +29,11 @@
       button.disabled = true;
       button.textContent = 'Opening the fitting room…';
       try {
-        chrome.runtime.sendMessage({ type: 'mira:open', imageUrl: url }, () => {
+        chrome.runtime.sendMessage({ type: 'buttonup:open', imageUrl: url }, () => {
           // Re-enable after a moment; the panel opens on its own.
           window.setTimeout(() => {
             button.disabled = false;
-            button.innerHTML = '<span class="mira-tryon-dot" aria-hidden="true"></span>Try it on with Mira';
+            button.innerHTML = '<span class="button-up-tryon-dot" aria-hidden="true"></span>Try it on with Button Up';
           }, 2500);
         });
       } catch {

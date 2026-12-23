@@ -1,11 +1,11 @@
-.mira-tryon-host {
+.button-up-tryon-host {
   margin: 8px 0 12px;
   display: flex;
   justify-content: flex-start;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-.mira-tryon-btn {
+.button-up-tryon-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -24,27 +24,27 @@
     background-color 0.12s ease;
 }
 
-.mira-tryon-btn:hover {
+.button-up-tryon-btn:hover {
   background: #f8e2ad;
   transform: translateY(-1px);
 }
 
-.mira-tryon-btn:active {
+.button-up-tryon-btn:active {
   transform: translateY(1px);
   box-shadow: 0 1px 0 #2a211b;
 }
 
-.mira-tryon-btn:focus-visible {
+.button-up-tryon-btn:focus-visible {
   outline: 3px solid #d6492f;
   outline-offset: 2px;
 }
 
-.mira-tryon-btn:disabled {
+.button-up-tryon-btn:disabled {
   opacity: 0.7;
   cursor: progress;
 }
 
-.mira-tryon-dot {
+.button-up-tryon-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;

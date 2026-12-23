@@ -1,8 +1,8 @@
-/* Mira's Fitting Room — service worker.
+/* Button Up — service worker.
    Opens the side panel when a product photo is clicked, and copies the product
    photo into a data URL so the panel can send it to Pollinations. */
 
-const PICKED_KEY = 'mira_picked';
+const PICKED_KEY = 'buttonup_picked';
 
 chrome.runtime.onInstalled.addListener(() => {
   if (chrome.sidePanel && chrome.sidePanel.setPanelBehavior) {
@@ -47,7 +47,7 @@ async function openRoom(tabId) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mira:open' || typeof message.imageUrl !== 'string') return false;
+  if (!message || message.type !== 'buttonup:open' || typeof message.imageUrl !== 'string') return false;
   const tab = sender.tab;
   const tabId = tab && typeof tab.id === 'number' ? tab.id : null;
 
