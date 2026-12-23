@@ -18,7 +18,7 @@ export interface Fit {
   words: string;
 }
 
-export interface MiraVerdict {
+export interface ButtonUpVerdict {
   headline: string;
   verdict: string;
   fitScore: number;
@@ -95,7 +95,7 @@ export function screenNotes(raw: string): NotesScreen {
       return {
         ok: false,
         clean,
-        reason: "Mira keeps the fitting room kind and grown-up: that note can't go to the model. Try describing the fit instead, like 'sleeves to the wrist'.",
+        reason: "Button Up keeps the fitting room kind and grown-up: that note can't go to the model. Try describing the fit instead, like 'sleeves to the wrist'.",
       };
     }
   }
@@ -133,10 +133,10 @@ export interface VerdictInput {
   notes?: string;
 }
 
-export const MIRA_SYSTEM = `You are Mira, the fitter in a small neighbourhood haberdashery called Mira's Fitting Room. You are warm, direct and honest, the way a good tailor is: you never flatter, never insult, and always give the shopper something useful to do.
+export const BUTTONUP_SYSTEM = `You are Button Up, the calm, direct and honest fitting assistant in a simple, tailored fitting room. You are like a good tailor: you never flatter, never insult, and always give the shopper something useful to do.
 You write short, plain, upbeat English for shoppers. No jargon, no emoji, no exclamation marks, no bullet points.
 Return only a JSON object with these keys:
-- "headline": up to 60 characters, the short sentence Mira would say over the curtain.
+- "headline": up to 60 characters, the short line Button Up would say at the mirror.
 - "verdict": exactly two sentences, up to 240 characters in total, about how this garment and fit sit on this shopper.
 - "fitScore": a whole number from 1 to 10 for how well the garment and fit suit the shopper.
 - "tip": one practical sentence, up to 160 characters, about sizing, styling or what to ask the shop.`;
@@ -153,7 +153,7 @@ export function buildVerdictMessages({ garmentId, fitId, notes = '' }: VerdictIn
     'You have just seen the try-on picture: the shopper now wears this garment in this fit. Judge how the garment and fit look on them and give your honest, kind verdict.',
   ].join('\n');
   return [
-    { role: 'system', content: MIRA_SYSTEM },
+    { role: 'system', content: BUTTONUP_SYSTEM },
     { role: 'user', content: user },
   ];
 }
@@ -166,8 +166,8 @@ function cleanLine(value: unknown, max: number): string | null {
   return `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
-/** Validate and clamp a model reply into a MiraVerdict. Returns null when unusable. */
-export function validateVerdict(value: unknown): MiraVerdict | null {
+/** Validate and clamp a model reply into a ButtonUpVerdict. Returns null when unusable. */
+export function validateVerdict(value: unknown): ButtonUpVerdict | null {
   if (!value || typeof value !== 'object') return null;
   const record = value as Record<string, unknown>;
   const headline = cleanLine(record.headline, 60);
@@ -181,7 +181,7 @@ export function validateVerdict(value: unknown): MiraVerdict | null {
 }
 
 /** Fallback verdict when the model's reply does not fit the shape after a retry. */
-export function fallbackVerdict(garmentId: string, fitId: string): MiraVerdict {
+export function fallbackVerdict(garmentId: string, fitId: string): ButtonUpVerdict {
   const garment = GARMENT_BY_ID[garmentId] ?? GARMENTS[0];
   const fit = FIT_BY_ID[fitId] ?? FIT_BY_ID.true;
   return {
@@ -199,16 +199,16 @@ const FIT_TIPS: Record<string, string> = {
 };
 
 /**
- * Mira's free trial note. Written in the browser from the shop notebook: no AI
+ * Button Up's free trial note. Written in the browser from the shop notebook: no AI
  * call, no photo, no picture. Labelled as a trial note in the UI.
  */
-export function buildCounterNote(garmentId: string, fitId: string): MiraVerdict {
+export function buildCounterNote(garmentId: string, fitId: string): ButtonUpVerdict {
   const garment = GARMENT_BY_ID[garmentId] ?? GARMENTS[0];
   const fit = FIT_BY_ID[fitId] ?? FIT_BY_ID.true;
   const tip = `${garment.note} ${FIT_TIPS[fit.id] ?? FIT_TIPS.true}`.slice(0, 160);
   return {
     headline: 'A note from the counter, before the curtain',
-    verdict: `I have not seen this on you yet, so this is only a shop-counter guide to the ${garment.label.toLowerCase()} in a ${fit.label.toLowerCase()} fit. Sign in with both photos and I will try it on properly.`,
+    verdict: `I have not seen this on you yet, so this is only a shop-counter guide to the ${garment.label.toLowerCase()} in a ${fit.label.toLowerCase()} fit. Sign in with both photos and Button Up will try it on properly.`,
     fitScore: 6,
     tip,
   };

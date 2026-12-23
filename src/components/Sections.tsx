@@ -1,6 +1,6 @@
 import { ScissorsMark } from './Marks';
 
-const REPO = 'https://github.com/GekkeTovie/miras-fitting-room';
+const REPO = 'https://github.com/GekkeTovie/button-up';
 const QUEST = 'https://github.com/pollinations/pollinations/issues/23943';
 
 export default function Sections() {
@@ -9,7 +9,7 @@ export default function Sections() {
       <section className="band how" aria-labelledby="how-title">
         <div className="wrap">
           <p className="eyebrow">Behind the curtain</p>
-          <h2 id="how-title">How Mira fits you</h2>
+          <h2 id="how-title">How Button Up fits you</h2>
           <div className="how-grid">
             <article className="how-card">
               <span className="how-num">1</span>
@@ -21,7 +21,7 @@ export default function Sections() {
             </article>
             <article className="how-card">
               <span className="how-num">2</span>
-              <h3>Mira drapes it onto your photo</h3>
+              <h3>Button Up drapes it onto your photo</h3>
               <p>
                 Pollinations edits the pair with the quest-credit model <code>microsoft/mai-image-2.7-flash</code>, keeping
                 your face, pose and background. No other server sits in between.
@@ -31,8 +31,8 @@ export default function Sections() {
               <span className="how-num">3</span>
               <h3>An honest note, kindly put</h3>
               <p>
-                Mira reads the try-on and writes two sentences, a fit score out of ten and one practical tip. She would
-                rather save you a return than sell you a dress.
+                Button Up reads the try-on and writes two sentences, a fit score out of ten and one practical tip. It would
+                rather save you a return than sell you a garment.
               </p>
             </article>
           </div>
@@ -43,11 +43,11 @@ export default function Sections() {
       <section className="band shop" aria-labelledby="shop-title">
         <div className="wrap shop-inner">
           <div className="shop-copy">
-            <p className="eyebrow">Take Mira shopping</p>
+            <p className="eyebrow">Take Button Up shopping</p>
             <h2 id="shop-title">A fitting room in your toolbar</h2>
             <p>
-              The Chrome extension puts a <em>&ldquo;Try it on with Mira&rdquo;</em> button under product photos. Click it on
-              a shop page and Mira&rsquo;s fitting room slides open in the browser side panel, with the product already on
+              The Chrome extension puts a <em>&ldquo;Try it on with Button Up&rdquo;</em> button under product photos. Click it on
+              a shop page and the Button Up fitting room slides open in the browser side panel, with the product already on
               the hanger.
             </p>
             <ol className="steps">
@@ -89,12 +89,12 @@ export default function Sections() {
                   <span>Jacket</span>
                 </div>
                 <div className="mock-btn">
-                  <span className="mock-btn-dot" /> Try it on with Mira
+                  <span className="mock-btn-dot" /> Try it on with Button Up
                 </div>
               </div>
             </div>
             <div className="mock-panel">
-              <span className="mock-panel-tag">Mira&rsquo;s panel</span>
+              <span className="mock-panel-tag">Button Up panel</span>
               <div className="mock-panel-photo" />
               <div className="mock-panel-line" />
               <div className="mock-panel-line short" />
@@ -107,7 +107,7 @@ export default function Sections() {
         <div className="wrap open-inner">
           <div>
             <p className="eyebrow">Open for the community</p>
-            <h2 id="open-title">Steal Mira&rsquo;s prompt, add your garments</h2>
+            <h2 id="open-title">Use Button Up&rsquo;s prompt, add your garments</h2>
             <p>
               The try-on prompt is a plain text template, the fit words are three short phrases, and the whole set is in
               one markdown file with an MIT licence. Use it in your own shop tool, translate it, add a garment we missed,
@@ -118,7 +118,7 @@ export default function Sections() {
                 <a href={`${REPO}/blob/main/community/tryon-prompts.md`} target="_blank" rel="noreferrer">
                   community/tryon-prompts.md
                 </a>{' '}
-                — the image prompt, the three fits, the garment phrases and Mira&rsquo;s system prompt.
+                — the image prompt, the three fits, the garment phrases and Button Up&rsquo;s system prompt.
               </li>
               <li>
                 <a href={`${REPO}/tree/main/extension`} target="_blank" rel="noreferrer">
@@ -139,7 +139,7 @@ export default function Sections() {
             <ul>
               <li>Your photos are never stored on a server of ours. There is no server of ours.</li>
               <li>Sign-in uses Pollinations Pay; your key lives in this tab only.</li>
-              <li>Trial notes come from Mira&rsquo;s local shop notebook: no AI call, no picture, no sign-in.</li>
+              <li>Trial notes come from Button Up&rsquo;s local shop notebook: no AI call, no picture, no sign-in.</li>
               <li>The rail keeps six fittings in this browser. Empty it any time.</li>
               <li>One small local screen stops hateful or explicit notes before they reach a model.</li>
             </ul>

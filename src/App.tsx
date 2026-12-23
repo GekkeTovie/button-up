@@ -10,7 +10,7 @@ import {
   fallbackVerdict,
   screenNotes,
   validateVerdict,
-  type MiraVerdict,
+  type ButtonUpVerdict,
 } from './engine/prompts';
 import { makeThumbnail, preparePhoto, readFileAsDataUrl } from './engine/images';
 import {
@@ -36,7 +36,7 @@ interface Props {
 interface FittingResult {
   imageUrl: string | null;
   beforeUrl: string;
-  verdict: MiraVerdict;
+  verdict: ButtonUpVerdict;
   trial: boolean;
   recordId: string | null;
   fromRail: boolean;
@@ -69,7 +69,7 @@ function errorMessage(error: unknown): string {
 export default function App({ signInOutcome, signInPending }: Props) {
   const [auth, setAuth] = useState<AuthSession | null>(() => getAuth());
   const [notice, setNotice] = useState<string | null>(
-    signInOutcome?.error ?? (signInPending && getAuth() ? 'Signed in. Mira is ready to pin the hem.' : null),
+    signInOutcome?.error ?? (signInPending && getAuth() ? 'Signed in. Button Up is ready to pin the hem.' : null),
   );
   const [garmentId, setGarmentId] = useState(GARMENTS[3].id);
   const [fitId, setFitId] = useState('true');
@@ -131,7 +131,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
   );
 
   const recordFitting = useCallback(
-    async (imageUrl: string, verdict: MiraVerdict) => {
+    async (imageUrl: string, verdict: ButtonUpVerdict) => {
       if (!shopper) return null;
       let afterThumb: string;
       try {
@@ -188,7 +188,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
       return;
     }
     if (!product || !shopper) {
-      setError('Mira needs two photos: one of the garment and one of you. Add whichever is missing.');
+      setError('Button Up needs two photos: one of the garment and one of you. Add whichever is missing.');
       return;
     }
     const activeToken = getAuth()?.token ?? token;
@@ -213,9 +213,9 @@ export default function App({ signInOutcome, signInPending }: Props) {
         throw err;
       }
       setWork('verdict');
-      let verdict: MiraVerdict;
+      let verdict: ButtonUpVerdict;
       try {
-        const { data } = await chatJson<MiraVerdict>({
+        const { data } = await chatJson<ButtonUpVerdict>({
           token: activeToken,
           messages: buildVerdictMessages({ garmentId, fitId, notes }),
           maxTokens: 420,
@@ -266,11 +266,11 @@ export default function App({ signInOutcome, signInPending }: Props) {
 
       <header className="masthead">
         <div className="wrap masthead-inner">
-          <a className="brand" href="#top" aria-label="Mira's Fitting Room, home">
+          <a className="brand" href="#top" aria-label="Button Up, home">
             <ButtonMark className="brand-mark" />
             <span>
-              <span className="brand-name">Mira&rsquo;s Fitting Room</span>
-              <span className="brand-sub">Haberdashery &amp; honest second opinion</span>
+              <span className="brand-name">Button Up</span>
+              <span className="brand-sub">Simple fits &amp; honest second opinions</span>
             </span>
           </a>
           <div className="masthead-right">
@@ -296,25 +296,25 @@ export default function App({ signInOutcome, signInPending }: Props) {
         <section className="hero">
           <div className="wrap hero-inner">
             <div className="hero-copy">
-              <p className="eyebrow">Try it on before you buy</p>
+              <p className="eyebrow">Button Up · try it on before you buy</p>
               <h1>
-                Don&rsquo;t guess in <em>their</em> fitting room.
+                Know <em>how it fits</em> before you buy.
               </h1>
               <p className="hero-lede">
-                Bring the garment photo and a photo of yourself. Mira, our fitter, drapes the piece onto your photo, then
-                tells you the truth, kindly: how it sits, what to watch, and whether to hand over your money.
+                Bring the garment photo and a photo of yourself. Button Up drapes the piece onto your photo, then gives
+                you a clear, honest note: how it sits, what to watch, and whether to hand over your money.
               </p>
               <ul className="hero-points">
                 <li>Photos stay in this browser until you press the button.</li>
                 <li>Sign in and the try-on is paid from your own Pollinations balance.</li>
-                <li>No sign-in? Read Mira&rsquo;s short trial note from the shop notebook.</li>
+                <li>No sign-in? Read Button Up&rsquo;s short trial note from the shop notebook.</li>
               </ul>
             </div>
             <div className="hero-card" aria-hidden="true">
               <ScissorsMark className="hero-scissors" />
               <p className="chalk">Measure twice.</p>
               <p className="chalk chalk-big">Try once.</p>
-              <p className="chalk chalk-small">— Mira, over the curtain</p>
+              <p className="chalk chalk-small">— Button Up, at the mirror</p>
               <HangerMark className="hero-hanger" />
             </div>
           </div>
@@ -364,7 +364,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
                 <span className="step-num">3</span>
                 <div>
                   <h3>How should it fit?</h3>
-                  <p className="hint">Pick the cut you are after. Mira works from this when she reads the picture.</p>
+                  <p className="hint">Pick the cut you are after. Button Up works from this when reading the picture.</p>
                 </div>
               </div>
 
@@ -409,7 +409,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
 
               <label className="field">
                 <span className="field-label">
-                  A note for Mira <small>(optional)</small>
+                  A note for Button Up <small>(optional)</small>
                 </span>
                 <input
                   type="text"
@@ -458,7 +458,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
                 disabled={working || !product || !shopper}
                 data-testid="try-on-btn"
               >
-                {busy === 'edit' ? 'Mira is pinning the hem…' : busy === 'verdict' ? 'Mira is looking in the mirror…' : 'Step into the fitting room'}
+                {busy === 'edit' ? 'Button Up is draping the garment…' : busy === 'verdict' ? 'Button Up is writing the note…' : 'Step into the fitting room'}
               </button>
               <button
                 type="button"
@@ -467,7 +467,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
                 disabled={working}
                 data-testid="trial-btn"
               >
-                Ask Mira for a free trial note
+                Ask Button Up for a free trial note
               </button>
             </div>
             <p className="action-hint">
@@ -485,7 +485,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
             {busy === 'edit' || busy === 'verdict' ? (
               <div className="mirror-wait" data-testid="mirror-wait">
                 <span className="curtain-sway" aria-hidden="true" />
-                <p>{busy === 'edit' ? 'Mira is draping the garment on your photo…' : 'Mira is writing her verdict…'}</p>
+                <p>{busy === 'edit' ? 'Button Up is draping the garment on your photo…' : 'Button Up is writing the note…'}</p>
                 <span className="wait-dots" aria-hidden="true">
                   <i />
                   <i />
@@ -525,7 +525,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
                   <HangerMark className="mirror-hanger" />
                 </div>
                 <p className="mirror-lede">
-                  While you pick, Mira checks five things. You can check them too, next time you are in a real shop.
+                  While you pick, Button Up checks five things. You can check them too, next time you are in a real shop.
                 </p>
                 <ul className="checklist">
                   {CHECKLIST.map(([title, detail]) => (
@@ -554,7 +554,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
       <footer className="footer">
         <div className="wrap footer-inner">
           <div>
-            <p className="footer-brand">Mira&rsquo;s Fitting Room</p>
+            <p className="footer-brand">Button Up</p>
             <p className="footer-line">
               A browser fitting room and Chrome extension for Pollinations quest{' '}
               <a href={QUEST} target="_blank" rel="noreferrer">
@@ -568,7 +568,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
               <img src="/pollinations-badge.svg" alt="Made with pollinations.ai" width="168" height="40" />
             </a>
             <a href={REPO} target="_blank" rel="noreferrer" className="footer-link">
-              github.com/GekkeTovie/miras-fitting-room
+              github.com/GekkeTovie/button-up
             </a>
           </div>
         </div>
