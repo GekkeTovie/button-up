@@ -9,7 +9,7 @@ Button Up is a browser fitting room and a Chrome extension built for Pollination
 photo of yourself. Pollinations edits the pair so you wear the piece, then Button Up writes two sentences, a fit score
 and one practical tip. No sign-up wall, no server of ours, no photos stored anywhere except your own browser.
 
-- **Play:** https://button-up-three.vercel.app
+- **Play:** https://buttonup-app.vercel.app
 - **Source:** https://github.com/GekkeTovie/button-up
 - **Quest:** https://github.com/pollinations/pollinations/issues/23943
 - **Chrome extension:** [`extension/`](extension/README.md) (Manifest V3, load unpacked)
