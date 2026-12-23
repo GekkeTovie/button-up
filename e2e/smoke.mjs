@@ -1,4 +1,4 @@
-/* Browser smoke test for Mira's Fitting Room.
+/* Browser smoke test for Button Up.
    Run: NODE_PATH=/tmp/pw/node_modules node e2e/smoke.mjs
    - starts `npm run preview` on 127.0.0.1:4181
    - checks desktop (1280x900) and phone (390x844)
@@ -113,7 +113,7 @@ function watch(page, label, errors) {
 }
 
 const AUTH_SCRIPT = `
-  sessionStorage.setItem('mira_auth_v1', JSON.stringify({
+  sessionStorage.setItem('buttonup_auth_v1', JSON.stringify({
     token: 'sk_test_smoke_token',
     expiresAt: Date.now() + 3600000,
     user: { name: 'Test Shopper', username: 'tests-shopper' }
@@ -225,8 +225,9 @@ async function run() {
       const page = await context.newPage();
       watch(page, 'desktop', consoleErrors);
       await page.goto(BASE, { waitUntil: 'networkidle' });
-      check('hero headline renders', (await page.locator('h1').innerText()).includes('Don’t guess in'));
+      check('hero headline renders', (await page.locator('h1').innerText()).includes('Know how it fits'));
       check('signed-in chip shows the shopper', (await page.locator('.auth-chip').innerText()).includes('Test Shopper'));
+      check('brand shows Button Up', (await page.locator('.brand-name').innerText()) === 'Button Up');
       check('idle mirror shows the fit checklist', (await page.locator('.checklist li').count()) === 5);
 
       await saveShot(page, 'desktop-hero.jpg', 62);
@@ -253,7 +254,7 @@ async function run() {
       await page.locator('[data-testid="wipe-range"]').fill('70');
       check('curtain wipe moves', (await page.locator('.compare-curtain').getAttribute('style')).includes('70%'));
       check('history rail has one fitting', (await page.locator('[data-testid="history-rail"] li').count()) === 1);
-      const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mira_history_v1') || '[]'));
+      const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('buttonup_history_v1') || '[]'));
       check('fitting saved to localStorage', saved.length === 1 && saved[0].verdict.fitScore === 8 && saved[0].afterThumb.startsWith('data:image/jpeg'));
 
       await saveShot(page, 'desktop.jpg', 62, '.fit-room');

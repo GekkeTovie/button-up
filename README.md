@@ -1,23 +1,23 @@
-# Mira's Fitting Room
+# Button Up
 
 [![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
 
-**Try it on before you buy. Mira drapes the garment onto your photo, then tells you the truth, kindly.**
+**Simple, classy try-ons. Try it on before you buy. Button Up drapes the garment onto your photo, then gives you a clear, honest note.**
 
-Mira's Fitting Room is a browser fitting room and a Chrome extension built for Pollinations quest
+Button Up is a browser fitting room and a Chrome extension built for Pollinations quest
 [#23943: Try it on before you buy](https://github.com/pollinations/pollinations/issues/23943). You bring a product photo and a
-photo of yourself. Pollinations edits the pair so you wear the piece, then Mira the fitter writes two sentences, a fit score
+photo of yourself. Pollinations edits the pair so you wear the piece, then Button Up writes two sentences, a fit score
 and one practical tip. No sign-up wall, no server of ours, no photos stored anywhere except your own browser.
 
-- **Play:** https://miras-fitting-room.vercel.app
-- **Source:** https://github.com/GekkeTovie/miras-fitting-room
+- **Play:** https://button-up.vercel.app
+- **Source:** https://github.com/GekkeTovie/button-up
 - **Quest:** https://github.com/pollinations/pollinations/issues/23943
 - **Chrome extension:** [`extension/`](extension/README.md) (Manifest V3, load unpacked)
 - Built by [GekkeTovie](https://github.com/GekkeTovie). MIT licence.
 
-![Mira's Fitting Room landing page](docs/screenshots/desktop-hero.jpg)
+![Button Up landing page](docs/screenshots/desktop-hero.jpg)
 
-![A try-on in the fitting room, with the curtain comparison and Mira's verdict](docs/screenshots/desktop.jpg)
+![A try-on in the fitting room, with the curtain comparison and Button Up's verdict](docs/screenshots/desktop.jpg)
 
 | Phone: the counter | Phone: the mirror |
 | --- | --- |
@@ -28,31 +28,32 @@ and one practical tip. No sign-up wall, no server of ours, no photos stored anyw
 - **Bring two photos.** Drop or pick a product photo and a photo of yourself. Both are checked (JPG, PNG or WebP, up to
   8 MB), scaled to 1024 px and kept in this browser. Nothing leaves the tab until you press the big button.
 - **Pick the garment and the fit.** Eight garment types (dress, shirt, blouse, jacket, coat, knitwear, trousers, skirt) and
-  three fits: **Slim**, **True** and **Loose**, each with a plain-English blurb. Add an optional note for Mira
+  three fits: **Slim**, **True** and **Loose**, each with a plain-English blurb. Add an optional note for Button Up
   ("Keep my glasses. Sleeves to the wrist.").
-- **Step into the fitting room.** Sign in with Pollinations Pay, then Mira edits the two photos into a try-on picture. Drag
+- **Step into the fitting room.** Sign in with Pollinations Pay, then Button Up edits the two photos into a try-on picture. Drag
   the velvet curtain (or use the range control) to compare *Before* and *After*.
-- **Read Mira's verdict.** A short headline, two honest sentences, a fit score out of ten shown as tailor's pins, and one
+- **Read Button Up's verdict.** A short headline, two honest sentences, a fit score out of ten shown as tailor's pins, and one
   practical tip. The verdict is validated and clamped; if the model trips twice, a hand-written fallback keeps the fitting
   useful.
 - **Keep a rail of six fittings.** The last six try-ons hang on the rail as thumbnails in `localStorage`. Open one to see
   its picture and verdict again, or empty the rail in one click.
-- **Read a free trial note without signing in.** Mira's local shop notebook gives a general note about the garment and fit
+- **Read a free trial note without signing in.** Button Up's local shop notebook gives a general note about the garment and fit
   you picked. It says plainly that it has not seen you, makes no AI call and makes no picture.
-- **Take Mira shopping.** The Chrome extension adds a **"Try it on with Mira"** button under large product photos. The
+- **Take Button Up shopping.** The Chrome extension adds a **"Try it on with Button Up"** button under large product photos. The
   fitting room slides open in the side panel with the product already on the hanger.
 
 The interface is fully in English.
 
-## The cast
+## The brand
+
+Button Up is a simple, tailored fitting room for everyone: neutral, calm and unisex, with no named character. Cream paper,
+houndstooth, tomato-red buttons, a measuring-tape top edge and tailor's chalk notes set the scene. Look for the green
+chalkboard ("Measure twice. Try once.") and the mirror above the counter.
 
 | Who | Role | In the app |
 | --- | --- | --- |
-| **Mira** | Fitter and shopkeeper | Warm, direct, never flatters and never insults. Writes the verdict, the score and the tip. |
+| **Button Up** | Fitting assistant | Calm, direct and honest, never flatters and never insults. Writes the verdict, the score and the tip. |
 | **Buttons** | The shop cat | Sits in the header as a yellow seal and counts the fittings on your rail. |
-
-The shop itself is a small haberdashery: cream paper, houndstooth, tomato-red buttons, a measuring-tape top edge and tailor's
-chalk notes. Look for the green chalkboard ("Measure twice. Try once.") and the mirror above the counter.
 
 ## How Pollinations is used
 
@@ -63,7 +64,7 @@ talks directly to two Pollinations surfaces:
 | --- | --- | --- |
 | Sign in and pay | `https://enter.pollinations.ai/authorize`, `/api/oauth/token`, `/api/oauth/userinfo` | OAuth 2.0 authorization code with PKCE (`S256`). |
 | Try-on picture | `POST https://gen.pollinations.ai/v1/images/edits` | `microsoft/mai-image-2.7-flash` (Quest credit, `paid_only: false`). JSON body with two image data URLs, `size: "1024x1024"`, `response_format: "b64_json"`. |
-| Mira's verdict | `POST https://gen.pollinations.ai/v1/chat/completions` | `openai/gpt-5.4-nano` (Quest credit, `paid_only: false`), `response_format: { "type": "json_object" }`. |
+| Button Up's verdict | `POST https://gen.pollinations.ai/v1/chat/completions` | `openai/gpt-5.4-nano` (Quest credit, `paid_only: false`), `response_format: { "type": "json_object" }`. |
 
 The extension uses the same two generation models; for sign-in it uses the Pollinations **device flow**
 (`POST https://enter.pollinations.ai/api/device/code`, then `POST /api/device/token`), which is meant for extensions and CLIs.
@@ -99,11 +100,11 @@ been measured yet** — see [Development status](#development-status).
 
 ## Open for the community
 
-Everything a builder needs to reuse or improve Mira is in the repository and under the MIT licence:
+Everything a builder needs to reuse or improve Button Up is in the repository and under the MIT licence:
 
 - **[`community/tryon-prompts.md`](community/tryon-prompts.md)** — the image prompt, the three fit phrases, the garment
-  table, Mira's system prompt, the verdict JSON shape and the safety notes. Use it in your own shop tool, translate it, add a
-  garment we missed or tune the wording for a fabric that keeps coming out wrong.
+  table, Button Up's system prompt, the verdict JSON shape and the safety notes. Use it in your own shop tool, translate it,
+  add a garment we missed or tune the wording for a fabric that keeps coming out wrong.
 - **[`extension/`](extension/README.md)** — the Manifest V3 extension: content script, side panel, service worker, device-flow
   sign-in and a 3-step load-unpacked guide. Fork it for other shops or other models.
 - **[`src/engine/`](src/engine)** — the Pollinations client, PKCE sign-in, prompt builder, image helpers and history rail,
@@ -129,7 +130,7 @@ The extension has no build step: open `chrome://extensions`, turn on Developer m
 
 `e2e/smoke.mjs` starts the preview server, drives Chromium at desktop (1280×900) and phone (390×844) sizes, fails on any
 console or page error, saves the screenshots in `docs/screenshots/` and covers the sign-in redirect, both try-on flows, the
-trial note, the rail and the guard rails: **43 checks, all passing, 0 console errors**.
+trial note, the rail and the guard rails: **44 checks, all passing, 0 console errors**.
 
 ```bash
 npm i -D playwright && npx playwright install chromium
@@ -149,7 +150,7 @@ Checked on 2026-12-23 in this repository:
 - `npm test` — 32 unit tests pass (prompt builder, fit words, note screening, verdict validation and clamping, counter note,
   image validation and scaling math, history trimming and parsing).
 - `npm run build` — production build succeeds.
-- `node e2e/smoke.mjs` — 43 checks pass, 0 console errors or page errors, desktop and phone. Screenshots saved.
+- `node e2e/smoke.mjs` — 44 checks pass, 0 console errors or page errors, desktop and phone. Screenshots saved.
 - Sign-in redirect: verified that the button navigates to `enter.pollinations.ai/authorize` with `response_type=code`,
   `code_challenge_method=S256`, `scope=profile usage`, `models=text,image`, the app's redirect URI and a random `state`.
 - Extension: `manifest.json` parses, `background.js`, `content.js` and `panel.js` pass `node --check`, the required
