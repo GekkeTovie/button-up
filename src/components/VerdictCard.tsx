@@ -1,7 +1,7 @@
-import type { MiraVerdict } from '../engine/prompts';
+import type { ButtonUpVerdict } from '../engine/prompts';
 
 interface Props {
-  verdict: MiraVerdict;
+  verdict: ButtonUpVerdict;
   garmentLabel: string;
   fitLabel: string;
   trial?: boolean;
@@ -12,7 +12,7 @@ export default function VerdictCard({ verdict, garmentLabel, fitLabel, trial = f
   return (
     <article className="verdict-card" data-testid="verdict-card" aria-live="polite">
       <div className="verdict-stamp" aria-hidden="true">
-        {trial ? 'Trial note' : 'Mira\u2019s verdict'}
+        {trial ? 'Trial note' : 'Button Up\u2019s verdict'}
       </div>
       <p className="verdict-kicker">
         {garmentLabel} · {fitLabel} fit
@@ -22,10 +22,10 @@ export default function VerdictCard({ verdict, garmentLabel, fitLabel, trial = f
       {trial ? (
         <div className="verdict-meter verdict-meter-trial">
           <span className="verdict-meter-label">Fit score</span>
-          <span className="verdict-trial-note">Mira gives a score once she sees the try-on picture.</span>
+          <span className="verdict-trial-note">Button Up gives a score once the try-on picture is clear.</span>
         </div>
       ) : (
-        <div className="verdict-meter" aria-label={`Mira's fit score: ${verdict.fitScore} out of 10`}>
+        <div className="verdict-meter" aria-label={`Button Up's fit score: ${verdict.fitScore} out of 10`}>
           <span className="verdict-meter-label">Fit score</span>
           <span className="verdict-pins" aria-hidden="true">
             {Array.from({ length: 10 }, (_, i) => (
@@ -39,12 +39,12 @@ export default function VerdictCard({ verdict, garmentLabel, fitLabel, trial = f
         </div>
       )}
       <div className="verdict-tip">
-        <span className="tip-tag">Mira&rsquo;s tip</span>
+        <span className="tip-tag">Button Up&rsquo;s tip</span>
         <p>{verdict.tip}</p>
       </div>
       {trial && onSignIn ? (
         <div className="trial-foot">
-          <p>This is a counter note from Mira&rsquo;s shop notebook: no AI call and no picture. Your photos were not sent anywhere.</p>
+          <p>This is a counter note from Button Up&rsquo;s shop notebook: no AI call and no picture. Your photos were not sent anywhere.</p>
           <button type="button" className="btn btn-small" onClick={onSignIn}>
             Sign in to see the try-on
           </button>

@@ -1,14 +1,14 @@
-/* Mira's Fitting Room — side panel logic.
+/* Button Up — side panel logic.
    Sign-in uses the Pollinations device flow (made for extensions and CLIs).
    The try-on calls /v1/images/edits with microsoft/mai-image-2.7-flash and
-   Mira's verdict calls /v1/chat/completions with openai/gpt-5.4-nano. */
+   Button Up's verdict calls /v1/chat/completions with openai/gpt-5.4-nano. */
 
 const ENTER_BASE = 'https://enter.pollinations.ai';
 const GEN_BASE = 'https://gen.pollinations.ai';
 const IMAGE_MODEL = 'microsoft/mai-image-2.7-flash';
 const TEXT_MODEL = 'openai/gpt-5.4-nano';
-const TOKEN_KEY = 'mira_token';
-const PICKED_KEY = 'mira_picked';
+const TOKEN_KEY = 'buttonup_token';
+const PICKED_KEY = 'buttonup_picked';
 const MAX_FILE = 8 * 1024 * 1024;
 
 const GARMENTS = {
@@ -53,7 +53,7 @@ function showError(message) {
 
 function refreshTryButton() {
   $('try-btn').disabled = state.busy || !state.token || !state.productDataUrl || !state.userDataUrl;
-  $('try-btn').textContent = state.busy ? 'Mira is pinning the hem…' : 'Step into the fitting room';
+  $('try-btn').textContent = state.busy ? 'Button Up is draping the garment…' : 'Step into the fitting room';
 }
 
 /* ---------- sign-in (device flow) ---------- */
@@ -77,7 +77,7 @@ function renderAuth() {
   const signedIn = Boolean(state.token);
   $('auth-state').textContent = signedIn
     ? 'Signed in. The try-on is paid from your own Pollinations balance.'
-    : 'Sign in with Pollinations Pay so Mira can make the try-on picture from your own balance.';
+    : 'Sign in with Pollinations Pay so Button Up can make the try-on picture from your own balance.';
   $('signin-btn').hidden = signedIn;
   if (signedIn) $('device-box').hidden = true;
   refreshTryButton();
@@ -226,7 +226,7 @@ function cleanNotes(notes) {
   const clean = notes.replace(/\s+/g, ' ').trim().slice(0, 140);
   const lower = clean.toLowerCase();
   if (BLOCKED.some((word) => lower.includes(word))) {
-    throw new Error("Mira keeps the fitting room kind and grown-up: that note can't go to the model. Describe the fit instead.");
+    throw new Error("Button Up keeps the fitting room kind and grown-up: that note can't go to the model. Describe the fit instead.");
   }
   return clean;
 }
@@ -242,7 +242,7 @@ async function runTryOn() {
     return;
   }
   if (!state.productDataUrl || !state.userDataUrl) {
-    showError('Mira needs two photos: the garment and you.');
+    showError('Button Up needs two photos: the garment and you.');
     return;
   }
   state.busy = true;
@@ -273,7 +273,7 @@ async function runTryOn() {
 
     $('result-img').src = imageUrl;
     $('verdict-kicker').textContent = `${GARMENTS[garmentId]?.label || 'Garment'} · ${FITS[fitId]?.label || 'True'} fit`;
-    $('verdict-headline').textContent = 'Mira is looking in the mirror…';
+    $('verdict-headline').textContent = 'Button Up is writing the note…';
     $('verdict-text').textContent = '';
     $('verdict-tip').textContent = '';
     $('result-card').hidden = false;
@@ -293,7 +293,7 @@ async function runTryOn() {
             {
               role: 'system',
               content:
-                'You are Mira, the warm, direct and honest fitter in a small haberdashery. Write short, plain English, no emoji, no exclamation marks. Return only JSON: {"headline": string up to 60 chars, "verdict": exactly two sentences up to 240 chars, "fitScore": whole number 1-10, "tip": one practical sentence up to 160 chars}.',
+                'You are Button Up, the calm, direct and honest fitting assistant in a simple, tailored fitting room. Write short, plain English, no emoji, no exclamation marks. Return only JSON: {"headline": string up to 60 chars, "verdict": exactly two sentences up to 240 chars, "fitScore": whole number 1-10, "tip": one practical sentence up to 160 chars}.',
             },
             {
               role: 'user',
@@ -328,7 +328,7 @@ async function runTryOn() {
     }
     $('verdict-headline').textContent = verdict.headline;
     $('verdict-text').textContent = `${verdict.verdict} (Fit score ${verdict.fitScore}/10)`;
-    $('verdict-tip').textContent = `Mira's tip: ${verdict.tip}`;
+    $('verdict-tip').textContent = `Button Up's tip: ${verdict.tip}`;
   } catch (error) {
     showError(error instanceof Error ? error.message : 'The fitting room could not finish. Try again.');
   } finally {

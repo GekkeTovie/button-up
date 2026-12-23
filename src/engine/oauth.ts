@@ -1,8 +1,8 @@
 import { ENTER_BASE } from './api';
 
-const AUTH_KEY = 'mira_auth_v1';
-const PENDING_KEY = 'mira_oauth_pending_v1';
-const DRAFT_KEY = 'mira_draft_v1';
+const AUTH_KEY = 'buttonup_auth_v1';
+const PENDING_KEY = 'buttonup_oauth_pending_v1';
+const DRAFT_KEY = 'buttonup_draft_v1';
 const EXPIRY_SKEW_MS = 30_000;
 
 export interface AuthUser {

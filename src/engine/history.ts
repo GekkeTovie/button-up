@@ -1,6 +1,6 @@
-import type { MiraVerdict } from './prompts';
+import type { ButtonUpVerdict } from './prompts';
 
-export const HISTORY_KEY = 'mira_history_v1';
+export const HISTORY_KEY = 'buttonup_history_v1';
 export const MAX_HISTORY = 6;
 
 export interface FittingRecord {
@@ -11,7 +11,7 @@ export interface FittingRecord {
   garmentLabel: string;
   fitId: string;
   fitLabel: string;
-  verdict: MiraVerdict;
+  verdict: ButtonUpVerdict;
   /** Thumbnail of the shopper's own photo. */
   beforeThumb: string;
   /** Thumbnail of the try-on result. */

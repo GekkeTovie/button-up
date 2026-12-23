@@ -1,8 +1,8 @@
-# Mira's Fitting Room — Chrome extension
+# Button Up — Chrome extension
 
-A Manifest V3 extension that adds a **“Try it on with Mira”** button under large product photos. Click it on a shop
+A Manifest V3 extension that adds a **“Try it on with Button Up”** button under large product photos. Click it on a shop
 page and the fitting room opens in Chrome's side panel, with that product already on the hanger. Add a photo of
-yourself, choose the fit, sign in with Pollinations, and Mira drapes the garment onto your photo and writes an honest
+yourself, choose the fit, sign in with Pollinations, and Button Up drapes the garment onto your photo and writes an honest
 fit note.
 
 ## Load it unpacked (3 steps)
@@ -10,7 +10,7 @@ fit note.
 1. Download or clone this repository and keep the `extension/` folder somewhere you can find it.
 2. Open `chrome://extensions` in Chrome, turn on **Developer mode** (top right), press **Load unpacked** and select the
    `extension/` folder.
-3. Visit any shopping page with a large product photo. Wait a moment for the yellow **“Try it on with Mira”** button to
+3. Visit any shopping page with a large product photo. Wait a moment for the yellow **“Try it on with Button Up”** button to
    appear under the photo and click it. The side panel opens. Add your own photo, click **Sign in with Pollinations**
    and approve the code on the Pollinations page. Then press **Step into the fitting room**.
 
@@ -25,7 +25,7 @@ The extension talks only to Pollinations:
 | --- | --- | --- |
 | Sign in | `POST https://enter.pollinations.ai/api/device/code`, then `POST /api/device/token` (device flow, made for extensions) | — |
 | Try-on picture | `POST https://gen.pollinations.ai/v1/images/edits` with your photo and the garment photo as data URLs | `microsoft/mai-image-2.7-flash` (quest credit, no `paid_only`) |
-| Mira's verdict | `POST https://gen.pollinations.ai/v1/chat/completions` (JSON object reply) | `openai/gpt-5.4-nano` (quest credit) |
+| Button Up's verdict | `POST https://gen.pollinations.ai/v1/chat/completions` (JSON object reply) | `openai/gpt-5.4-nano` (quest credit) |
 
 The access key is kept in `chrome.storage.session` for the browser session and is only sent to
 `gen.pollinations.ai`. Your photos never go to a server of ours: there is no server of ours. They are copied into
@@ -47,7 +47,7 @@ memory, scaled to 1024 pixels in the panel, and sent to Pollinations only when y
 | --- | --- |
 | `manifest.json` | Extension manifest (MV3) |
 | `background.js` | Service worker: opens the side panel and copies the clicked product photo |
-| `content.js` / `content.css` | Adds the “Try it on with Mira” button under large product photos |
+| `content.js` / `content.css` | Adds the “Try it on with Button Up” button under large product photos |
 | `panel.html` / `panel.css` / `panel.js` | The fitting room side panel, with device-flow sign-in |
 | `icons/` | Toolbar and store icons (16, 48, 128 px) |
 
