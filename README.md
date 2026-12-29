@@ -119,7 +119,7 @@ npm install
 npm run dev        # http://localhost:3005
 npm run build      # typecheck + production build
 npm run preview    # http://localhost:4181
-npm test           # vitest: 32 unit tests
+npm test           # vitest: 35 unit tests
 npm run typecheck  # tsc -b
 ```
 
@@ -130,7 +130,7 @@ The extension has no build step: open `chrome://extensions`, turn on Developer m
 
 `e2e/smoke.mjs` starts the preview server, drives Chromium at desktop (1280×900) and phone (390×844) sizes, fails on any
 console or page error, saves the screenshots in `docs/screenshots/` and covers the sign-in redirect, both try-on flows, the
-trial note, the rail and the guard rails: **44 checks, all passing, 0 console errors**.
+trial note, the rail and the guard rails: **48 checks, all passing, 0 console errors**.
 
 ```bash
 npm i -D playwright && npx playwright install chromium
@@ -147,10 +147,10 @@ note is local, so it needs no stub. `e2e/last-run.json` holds the last result.
 Checked on 2026-12-23 in this repository:
 
 - `npm run typecheck` — clean.
-- `npm test` — 32 unit tests pass (prompt builder, fit words, note screening, verdict validation and clamping, counter note,
-  image validation and scaling math, history trimming and parsing).
+- `npm test` — 35 unit tests pass (prompt builder, fit words, note screening, verdict validation and clamping, counter note,
+  image validation and scaling math, history trimming and parsing, and the image-edit request shape).
 - `npm run build` — production build succeeds.
-- `node e2e/smoke.mjs` — 44 checks pass, 0 console errors or page errors, desktop and phone. Screenshots saved.
+- `node e2e/smoke.mjs` — 48 checks pass, 0 console errors or page errors, desktop and phone. Screenshots saved.
 - Sign-in redirect: verified that the button navigates to `enter.pollinations.ai/authorize` with `response_type=code`,
   `code_challenge_method=S256`, `scope=profile usage`, `models=text,image`, the app's redirect URI and a random `state`.
 - Extension: `manifest.json` parses, `background.js`, `content.js` and `panel.js` pass `node --check`, the required

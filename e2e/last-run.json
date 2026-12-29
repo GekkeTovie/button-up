@@ -1,6 +1,6 @@
 {
-  "checks": 43,
-  "passed": 43,
+  "checks": 48,
+  "passed": 48,
   "failed": [],
   "liveTrial": "not applicable: trial note is local (no AI call)",
   "consoleErrors": [],
@@ -36,12 +36,27 @@
       "detail": ""
     },
     {
+      "name": "chosen photos survive the sign-in redirect",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "garment, fit and note survive the sign-in redirect",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "hero headline renders",
       "ok": true,
       "detail": ""
     },
     {
       "name": "signed-in chip shows the shopper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "brand shows Button Up",
       "ok": true,
       "detail": ""
     },
@@ -53,7 +68,7 @@
     {
       "name": "screenshot desktop-hero.jpg under 250 KB",
       "ok": true,
-      "detail": "113 KB"
+      "detail": "108 KB"
     },
     {
       "name": "both photo previews render",
@@ -81,12 +96,17 @@
       "detail": ""
     },
     {
-      "name": "edit sends your photo first and garment second",
+      "name": "edit sends image_url as plain strings, your photo first and garment second",
       "ok": true,
       "detail": ""
     },
     {
       "name": "verdict call is authenticated and parsed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "verdict receives the try-on picture as an image_url part",
       "ok": true,
       "detail": ""
     },
@@ -136,6 +156,11 @@
       "detail": ""
     },
     {
+      "name": "mobile: verdict receives the try-on picture",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "mobile: no horizontal overflow",
       "ok": true,
       "detail": "scrollWidth=390 innerWidth=390"
@@ -148,12 +173,12 @@
     {
       "name": "screenshot mobile.jpg under 250 KB",
       "ok": true,
-      "detail": "99 KB"
+      "detail": "98 KB"
     },
     {
       "name": "screenshot mobile-counter.jpg under 250 KB",
       "ok": true,
-      "detail": "92 KB"
+      "detail": "91 KB"
     },
     {
       "name": "signed-out visitor sees the sign-in callout",

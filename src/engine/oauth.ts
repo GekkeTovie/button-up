@@ -273,3 +273,55 @@ export function clearDraft(): void {
     // Nothing to clear.
   }
 }
+
+const PHOTO_DRAFT_KEY = 'buttonup_photo_draft_v1';
+
+export interface DraftPhoto {
+  dataUrl: string;
+  thumb: string;
+  name: string;
+}
+
+export interface PhotoDraft {
+  product: DraftPhoto | null;
+  shopper: DraftPhoto | null;
+  garmentId: string;
+  fitId: string;
+  notes: string;
+}
+
+/** Keep the chosen photos and settings across the OAuth redirect. */
+export function savePhotoDraft(draft: PhotoDraft): void {
+  try {
+    storage('session')?.setItem(PHOTO_DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    // Session storage can be full with two full-size photos; sign-in still works.
+  }
+}
+
+export function loadPhotoDraft(): PhotoDraft | null {
+  const draft = readJson<PhotoDraft>(storage('session'), PHOTO_DRAFT_KEY);
+  if (!draft || typeof draft !== 'object') return null;
+  const photo = (value: unknown): DraftPhoto | null => {
+    if (!value || typeof value !== 'object') return null;
+    const record = value as Record<string, unknown>;
+    if (typeof record.dataUrl !== 'string' || !record.dataUrl.startsWith('data:image/')) return null;
+    if (typeof record.thumb !== 'string' || !record.thumb.startsWith('data:image/')) return null;
+    return { dataUrl: record.dataUrl, thumb: record.thumb, name: typeof record.name === 'string' ? record.name : 'photo' };
+  };
+  return {
+    product: photo(draft.product),
+    shopper: photo(draft.shopper),
+    garmentId: typeof draft.garmentId === 'string' ? draft.garmentId : '',
+    fitId: typeof draft.fitId === 'string' ? draft.fitId : 'true',
+    notes: typeof draft.notes === 'string' ? draft.notes : '',
+  };
+}
+
+export function clearPhotoDraft(): void {
+  try {
+    storage('session')?.removeItem(PHOTO_DRAFT_KEY);
+  } catch {
+    // Nothing to clear.
+  }
+}

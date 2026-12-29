@@ -12,7 +12,7 @@ issue with a before/after picture.
 {
   "model": "microsoft/mai-image-2.7-flash",
   "prompt": "<the prompt below>",
-  "image": [{ "image_url": { "url": "<your-photo data URL>" } }, { "image_url": { "url": "<garment-photo data URL>" } }],
+  "image": [{ "image_url": "<your-photo data URL>" }, { "image_url": "<garment-photo data URL>" }],
   "size": "1024x1024",
   "response_format": "b64_json"
 }
@@ -70,13 +70,16 @@ Return only a JSON object with these keys:
 - "tip": one practical sentence, up to 160 characters, about sizing, styling or what to ask the shop.
 ```
 
-User message (real try-on):
+User message (real try-on). The `content` is an array with a text part and the generated try-on picture as an `image_url` part:
 
-```text
-Garment: Jacket (a jacket).
-Requested fit: True (a true-to-size regular fit with normal ease at the shoulders and waist).
-Shopper's note: sleeves to the wrist.
-You have just seen the try-on picture: the shopper now wears this garment in this fit. Judge how the garment and fit look on them and give your honest, kind verdict.
+```json
+[
+  {
+    "type": "text",
+    "text": "Garment: Jacket (a jacket).\nRequested fit: True (a true-to-size regular fit with normal ease at the shoulders and waist).\nShopper's note: sleeves to the wrist.\nYou have just seen the try-on picture: the shopper now wears this garment in this fit. Judge how the garment and fit look on them and give your honest, kind verdict."
+  },
+  { "type": "image_url", "image_url": { "url": "<try-on picture data URL>" } }
+]
 ```
 
 Trial note (no sign-in, no picture): replace the last line with:

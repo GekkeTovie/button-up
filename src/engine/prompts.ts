@@ -131,6 +131,8 @@ export interface VerdictInput {
   garmentId: string;
   fitId: string;
   notes?: string;
+  /** The generated try-on picture, as a data URL or public URL. */
+  imageUrl?: string;
 }
 
 export const BUTTONUP_SYSTEM = `You are Button Up, the calm, direct and honest fitting assistant in a simple, tailored fitting room. You are like a good tailor: you never flatter, never insult, and always give the shopper something useful to do.
@@ -141,7 +143,7 @@ Return only a JSON object with these keys:
 - "fitScore": a whole number from 1 to 10 for how well the garment and fit suit the shopper.
 - "tip": one practical sentence, up to 160 characters, about sizing, styling or what to ask the shop.`;
 
-export function buildVerdictMessages({ garmentId, fitId, notes = '' }: VerdictInput): ChatMessage[] {
+export function buildVerdictMessages({ garmentId, fitId, notes = '', imageUrl }: VerdictInput): ChatMessage[] {
   const garment = GARMENT_BY_ID[garmentId] ?? GARMENTS[0];
   const fit = FIT_BY_ID[fitId] ?? FIT_BY_ID.true;
   const screen = screenNotes(notes);
@@ -152,9 +154,15 @@ export function buildVerdictMessages({ garmentId, fitId, notes = '' }: VerdictIn
     cleanNotes ? `Shopper's note: ${cleanNotes}.` : 'Shopper left no extra note.',
     'You have just seen the try-on picture: the shopper now wears this garment in this fit. Judge how the garment and fit look on them and give your honest, kind verdict.',
   ].join('\n');
+  const content: ChatMessage['content'] = imageUrl
+    ? [
+        { type: 'text', text: user },
+        { type: 'image_url', image_url: { url: imageUrl } },
+      ]
+    : user;
   return [
     { role: 'system', content: BUTTONUP_SYSTEM },
-    { role: 'user', content: user },
+    { role: 'user', content },
   ];
 }
 

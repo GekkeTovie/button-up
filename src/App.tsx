@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PollinationsError, chatJson, editImage } from './engine/api';
 import {
   FITS,
@@ -20,7 +20,15 @@ import {
   saveHistory,
   type FittingRecord,
 } from './engine/history';
-import { beginSignIn, clearAuth, getAuth, type AuthSession, type SignInOutcome } from './engine/oauth';
+import {
+  beginSignIn,
+  clearAuth,
+  getAuth,
+  loadPhotoDraft,
+  savePhotoDraft,
+  type AuthSession,
+  type SignInOutcome,
+} from './engine/oauth';
 import CompareSlider from './components/CompareSlider';
 import HistoryRail from './components/HistoryRail';
 import Sections, { QUEST, REPO } from './components/Sections';
@@ -67,15 +75,20 @@ function errorMessage(error: unknown): string {
 }
 
 export default function App({ signInOutcome, signInPending }: Props) {
+  const [initialDraft] = useState(() => loadPhotoDraft());
   const [auth, setAuth] = useState<AuthSession | null>(() => getAuth());
   const [notice, setNotice] = useState<string | null>(
     signInOutcome?.error ?? (signInPending && getAuth() ? 'Signed in. Button Up is ready to pin the hem.' : null),
   );
-  const [garmentId, setGarmentId] = useState(GARMENTS[3].id);
-  const [fitId, setFitId] = useState('true');
-  const [notes, setNotes] = useState('');
-  const [product, setProduct] = useState<PickedImage | null>(null);
-  const [shopper, setShopper] = useState<PickedImage | null>(null);
+  const [garmentId, setGarmentId] = useState(() =>
+    initialDraft?.garmentId && GARMENTS.some((g) => g.id === initialDraft.garmentId) ? initialDraft.garmentId : GARMENTS[3].id,
+  );
+  const [fitId, setFitId] = useState(() =>
+    initialDraft?.fitId && FITS.some((f) => f.id === initialDraft.fitId) ? initialDraft.fitId : 'true',
+  );
+  const [notes, setNotes] = useState(() => initialDraft?.notes ?? '');
+  const [product, setProduct] = useState<PickedImage | null>(() => initialDraft?.product ?? null);
+  const [shopper, setShopper] = useState<PickedImage | null>(() => initialDraft?.shopper ?? null);
   const [busy, setBusy] = useState<Busy>('idle');
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<FittingResult | null>(null);
@@ -89,6 +102,10 @@ export default function App({ signInOutcome, signInPending }: Props) {
 
   const notesScreen = useMemo(() => screenNotes(notes), [notes]);
 
+  useEffect(() => {
+    savePhotoDraft({ product, shopper, garmentId, fitId, notes });
+  }, [product, shopper, garmentId, fitId, notes]);
+
   const setWork = useCallback((next: Busy) => {
     busyRef.current = next;
     setBusy(next);
@@ -96,12 +113,13 @@ export default function App({ signInOutcome, signInPending }: Props) {
 
   const handleSignIn = useCallback(async () => {
     setError(null);
+    savePhotoDraft({ product, shopper, garmentId, fitId, notes });
     try {
       await beginSignIn();
     } catch (err) {
       setError(errorMessage(err));
     }
-  }, []);
+  }, [product, shopper, garmentId, fitId, notes]);
 
   const handleSignOut = useCallback(() => {
     clearAuth();
@@ -217,7 +235,7 @@ export default function App({ signInOutcome, signInPending }: Props) {
       try {
         const { data } = await chatJson<ButtonUpVerdict>({
           token: activeToken,
-          messages: buildVerdictMessages({ garmentId, fitId, notes }),
+          messages: buildVerdictMessages({ garmentId, fitId, notes, imageUrl }),
           maxTokens: 420,
           temperature: 0.6,
           validate: validateVerdict,

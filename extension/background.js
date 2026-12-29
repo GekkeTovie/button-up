@@ -53,7 +53,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   (async () => {
     // Open the panel first, while the click still counts as a user gesture.
-    const openedPanel = tabId !== null ? await openRoom(tabId) : false;
+    if (tabId !== null) await openRoom(tabId);
     const base = {
       imageUrl: message.imageUrl,
       pageUrl: tab ? tab.url || '' : '',
@@ -75,7 +75,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
   })();
 
-  sendResponse({ ok: true, openedPanel });
+  sendResponse({ ok: true });
   return true;
 });
 

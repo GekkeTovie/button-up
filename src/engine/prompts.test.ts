@@ -90,6 +90,20 @@ describe('buildVerdictMessages', () => {
     const messages = buildVerdictMessages({ garmentId: 'shirt', fitId: 'true', notes: 'nude' });
     expect(String(messages[1].content)).not.toContain('nude');
   });
+
+  it('sends the try-on picture as an image_url part', () => {
+    const messages = buildVerdictMessages({
+      garmentId: 'jacket',
+      fitId: 'loose',
+      notes: 'sleeves to the wrist',
+      imageUrl: 'data:image/png;base64,after',
+    });
+    const content = messages[1].content;
+    expect(Array.isArray(content)).toBe(true);
+    if (!Array.isArray(content)) return;
+    expect(content[0]).toEqual({ type: 'text', text: expect.stringContaining('You have just seen the try-on picture') });
+    expect(content[1]).toEqual({ type: 'image_url', image_url: { url: 'data:image/png;base64,after' } });
+  });
 });
 
 describe('validateVerdict', () => {

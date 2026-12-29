@@ -254,7 +254,7 @@ async function runTryOn() {
       body: JSON.stringify({
         model: IMAGE_MODEL,
         prompt: buildPrompt(garmentId, fitId, notes),
-        image: [{ image_url: { url: state.userDataUrl } }, { image_url: { url: state.productDataUrl } }],
+        image: [{ image_url: state.userDataUrl }, { image_url: state.productDataUrl }],
         size: '1024x1024',
         response_format: 'b64_json',
       }),
@@ -297,7 +297,13 @@ async function runTryOn() {
             },
             {
               role: 'user',
-              content: `Garment: ${GARMENTS[garmentId]?.label}. Requested fit: ${FITS[fitId]?.label}. ${notes ? `Shopper note: ${notes}.` : 'No extra note.'} You have just seen the try-on picture: the shopper now wears this garment in this fit. Give your honest, kind verdict.`,
+              content: [
+                {
+                  type: 'text',
+                  text: `Garment: ${GARMENTS[garmentId]?.label}. Requested fit: ${FITS[fitId]?.label}. ${notes ? `Shopper note: ${notes}.` : 'No extra note.'} You have just seen the try-on picture: the shopper now wears this garment in this fit. Give your honest, kind verdict.`,
+                },
+                { type: 'image_url', image_url: { url: imageUrl } },
+              ],
             },
           ],
         }),

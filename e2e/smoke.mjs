@@ -202,6 +202,10 @@ async function run() {
         route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Authorize</title><p>Stub authorize page</p>' }),
       );
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await uploadPhotos(page);
+      await page.selectOption('[data-testid="garment-select"]', 'jacket');
+      await page.locator('.fit-option', { hasText: 'Loose' }).click();
+      await page.fill('[data-testid="notes-input"]', 'keep my glasses');
       const signInClicked = page.getByRole('button', { name: 'Sign in with Pollinations' }).first();
       await signInClicked.click();
       await page.waitForURL(/enter\.pollinations\.ai\/authorize/, { timeout: 10000 });
@@ -213,6 +217,9 @@ async function run() {
       check('sign-in requests text and image models', p.get('models') === 'text,image');
       check('sign-in redirect URI is the app page', p.get('redirect_uri') === `${BASE}/`);
       check('sign-in includes a random state', (p.get('state') || '').length >= 20);
+      await page.goBack({ waitUntil: 'networkidle' });
+      check('chosen photos survive the sign-in redirect', (await page.locator('.upload-preview img').count()) === 2);
+      check('garment, fit and note survive the sign-in redirect', (await page.locator('[data-testid="garment-select"]').inputValue()) === 'jacket' && (await page.locator('[data-testid="fit-loose"]').isChecked()) && (await page.locator('[data-testid="notes-input"]').inputValue()) === 'keep my glasses');
       await context.close();
     }
 
@@ -246,8 +253,23 @@ async function run() {
       const edit = capture.edits[0] || {};
       check('edit uses the free image-edit model', edit.model === 'microsoft/mai-image-2.7-flash', String(edit.model));
       check('edit prompt names garment, fit and note', /a jacket/.test(edit.prompt || '') && /loose, relaxed fit/.test(edit.prompt || '') && /sleeves to the wrist/.test(edit.prompt || ''));
-      check('edit sends your photo first and garment second', Array.isArray(edit.image) && edit.image.length === 2 && (edit.image[0].image_url.url || '').startsWith('data:image/jpeg'));
+      check(
+        'edit sends image_url as plain strings, your photo first and garment second',
+        Array.isArray(edit.image) &&
+          edit.image.length === 2 &&
+          typeof edit.image[0].image_url === 'string' &&
+          edit.image[0].image_url.startsWith('data:image/jpeg') &&
+          typeof edit.image[1].image_url === 'string' &&
+          edit.image[1].image_url.startsWith('data:image/jpeg'),
+      );
       check('verdict call is authenticated and parsed', capture.chats.length === 1 && capture.chats[0].auth === true);
+      const verdictUser = capture.chats[0]?.body?.messages?.[1]?.content;
+      check(
+        'verdict receives the try-on picture as an image_url part',
+        Array.isArray(verdictUser) &&
+          verdictUser.some((part) => part.type === 'text' && /try-on picture/.test(part.text || '')) &&
+          verdictUser.some((part) => part.type === 'image_url' && typeof part.image_url?.url === 'string' && part.image_url.url.startsWith('data:image/png')),
+      );
       const verdictText = await page.locator('[data-testid="verdict-card"]').innerText();
       check('verdict card shows headline, score and tip', verdictText.includes('earns its rail space') && verdictText.includes('8') && verdictText.includes('thin knit'));
       check('compare slider has before and after images', (await page.locator('[data-testid="compare"] img').count()) === 2);
@@ -283,6 +305,8 @@ async function run() {
       await page.click('[data-testid="try-on-btn"]');
       await page.waitForSelector('[data-testid="mirror-result"]', { timeout: 15000 });
       check('mobile: try-on renders stub result', capture.edits.length === 1 && /a dress/.test(capture.edits[0].prompt || ''));
+      const mobileVerdictUser = capture.chats[0]?.body?.messages?.[1]?.content;
+      check('mobile: verdict receives the try-on picture', Array.isArray(mobileVerdictUser) && mobileVerdictUser.some((part) => part.type === 'image_url' && typeof part.image_url?.url === 'string'));
       const overflow = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
       check('mobile: no horizontal overflow', overflow.sw <= overflow.iw + 1, `scrollWidth=${overflow.sw} innerWidth=${overflow.iw}`);
       const btnBox = await page.locator('[data-testid="try-on-btn"]').boundingBox();

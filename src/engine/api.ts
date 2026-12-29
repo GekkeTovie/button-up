@@ -251,7 +251,7 @@ export async function editImage(
   const body = {
     model,
     prompt,
-    image: list.map((url) => ({ image_url: { url } })),
+    image: list.map((url) => ({ image_url: url })),
     size,
     ...(typeof seed === 'number' ? { seed } : {}),
     response_format: 'b64_json' as const,
